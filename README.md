@@ -7,22 +7,28 @@ environment.
 
 ## Current Status
 
-In Development
+Functional Prototype
 
-The goal is to create a fully functional command-line application that allows users to 
-create, manage, search, and update IT support tickets while following clean 
-object-oriented design principles.
+## Current Features
+
+- Create new help desk tickets
+- Automatically assign unique ticket IDs
+- View all tickets
+- Search tickets by Ticket ID
+- Commandline menu interface
 
 ## Planned Features
 
-- Create new help desk tickets
-- View all existing tickets
-- Search for tickets by ID
 - Update ticket status
 - Update ticket priority
 - Save tickets to a file
 - Load tickets from a file
-- Simple command-line interface
+- Ticket sorting
+- Binary search for ticket lookup
+- Assign technicians to tickets
+- Ticket notes/history
+- Statistics dashboard
+- GUI version (JavaFX or Swing)
 
 ## Technologies
 

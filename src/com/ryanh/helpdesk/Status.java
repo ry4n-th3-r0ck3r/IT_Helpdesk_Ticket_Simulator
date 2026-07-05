@@ -1,4 +1,8 @@
 package com.ryanh.helpdesk;
 
-public class Status {
+public enum Status {
+    OPEN,
+    IN_PROGRESS,
+    RESOLVED,
+    CLOSED
 }
