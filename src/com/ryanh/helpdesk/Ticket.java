@@ -11,6 +11,7 @@ public class Ticket {
     private Status status;
     private LocalDateTime dateCreated;
 
+    //Basic constructor for standard inputs
     public Ticket(int ticketId, String title, String description, String requester) {
         this.ticketId = ticketId;
         this.title = title;
@@ -19,6 +20,24 @@ public class Ticket {
         this.priority = Priority.MEDIUM;
         this.status = Status.OPEN;
         this.dateCreated = LocalDateTime.now();
+    }
+
+    //Overloaded constructor for reading in loaded data
+    public Ticket(int ticketId,
+                  String title,
+                  String description,
+                  String requester,
+                  Priority priority,
+                  Status status,
+                  LocalDateTime dateCreated){
+
+        this.ticketId = ticketId;
+        this.title = title;
+        this.description = description;
+        this.requester = requester;
+        this.priority = priority;
+        this.status = status;
+        this.dateCreated = dateCreated;
     }
 
     public int getTicketId() {
@@ -71,5 +90,15 @@ public class Ticket {
                 Description: %s
                 ------------------------------
                 """.formatted(ticketId, title, requester, priority, status, dateCreated, description);
+    }
+
+    public String toCsv() {
+        return ticketId + "," +
+                title + "," +
+                description + "," +
+                requester + "," +
+                priority + "," +
+                status + "," +
+                dateCreated;
     }
 }

@@ -35,6 +35,11 @@ public class TicketManager {
         return tickets;
     }
 
+    //Set tickets method
+    public void setTickets(ArrayList<Ticket> tickets) {
+        this.tickets = tickets;
+    }
+
     /* Memo:
     Replace this linear search with a binary search after implementing
     a ticket sorting method. Binary search requires the collection

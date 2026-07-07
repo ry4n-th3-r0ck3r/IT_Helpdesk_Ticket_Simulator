@@ -1,3 +1,4 @@
+import com.ryanh.helpdesk.FileManager;
 import com.ryanh.helpdesk.Ticket;
 import com.ryanh.helpdesk.TicketManager;
 
@@ -62,6 +63,16 @@ void main() {
                 break;
 
             case 4:
+                FileManager.saveTickets(ticketManager.getTickets());
+                break;
+
+            case 5:
+                ticketManager.setTickets(FileManager.loadTickets());
+
+                System.out.println("Tickets loaded successfully.");
+                break;
+
+            case 6:
                 running = false;
                 break;
 
@@ -80,7 +91,9 @@ public static void printMenu(){
     System.out.println("1. Create Ticket");
     System.out.println("2. View All Tickets");
     System.out.println("3. Search Ticket");
-    System.out.println("4. Exit");
+    System.out.println("4. Save  Tickets");
+    System.out.println("5. Load Tickets");
+    System.out.println("6. Exit");
     System.out.println();
     System.out.println("=========================================");
     System.out.print("Enter your choice: ");
