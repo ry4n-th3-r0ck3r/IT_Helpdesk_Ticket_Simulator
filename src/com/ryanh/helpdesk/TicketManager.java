@@ -57,6 +57,24 @@ public class TicketManager {
 
         return null;
     }
+
+    //Delete single ticket
+    public boolean deleteTicket(int ticketId){
+        Ticket ticket = getTicketById(ticketId);
+
+        if (ticket == null) {
+            return false;
+        }
+
+        tickets.remove(ticket);
+
+        return true;
+    }
+
+    //Delete ALL tickets
+    public void deleteAllTickets(){
+        tickets.clear();
+    }
 }
 
 

@@ -15,7 +15,16 @@ void main() {
 
         printMenu();
         System.out.print("Enter your choice: ");
-        int choice = scanner.nextInt();
+
+        int choice;
+
+        if (scanner.hasNextInt()) {
+            choice = scanner.nextInt();
+        } else {
+            System.out.println("Please enter a valid number.");
+            scanner.next(); // discard the invalid input
+            continue;
+        }
 
         switch (choice) {
             case 1:
@@ -73,6 +82,73 @@ void main() {
                 break;
 
             case 6:
+                System.out.print("Enter Ticket ID: ");
+                ticketId = scanner.nextInt();
+
+                ticket = ticketManager.getTicketById(ticketId);
+
+                if (ticket == null) {
+                    System.out.println("Ticket not found.");
+                    break;
+                }
+
+                System.out.println(ticket);
+
+                scanner.nextLine(); // clear newline
+
+                System.out.print("Delete this ticket? (Y/N): ");
+                String answer = scanner.nextLine();
+
+                if (answer.equalsIgnoreCase("Y")) {
+
+                    if (ticketManager.deleteTicket(ticketId)) {
+                        System.out.println("Ticket deleted successfully.");
+                    }
+
+                } else {
+
+                    System.out.println("Deletion cancelled.");
+
+                }
+
+                break;
+
+            case 7:
+                //NOTE this case deletes ALL tickets and gives a firm warning.
+                scanner.nextLine();
+
+                System.out.println("=========================================");
+                System.out.println("WARNING");
+                System.out.println("=========================================");
+                System.out.println("This will permanently delete ALL tickets.");
+                System.out.println("This action cannot be undone unless");
+                System.out.println("you have previously saved your tickets.");
+                System.out.println();
+                System.out.print("Type DELETE to continue: ");
+
+                String confirmation = scanner.nextLine();
+
+                if (ticketManager.getTickets().isEmpty()) {
+                    System.out.println("No tickets to delete.");
+                    break;
+                }else {
+
+                    if (confirmation.equalsIgnoreCase("DELETE")) {
+
+                        ticketManager.deleteAllTickets();
+
+                        System.out.println("All tickets deleted.");
+
+                    } else {
+
+                        System.out.println("Deletion cancelled.");
+
+                    }
+                }
+
+                break;
+
+            case 8:
                 running = false;
                 break;
 
@@ -93,7 +169,9 @@ public static void printMenu(){
     System.out.println("3. Search Ticket");
     System.out.println("4. Save  Tickets");
     System.out.println("5. Load Tickets");
-    System.out.println("6. Exit");
+    System.out.println("6. Delete Ticket");
+    System.out.println("7. Delete ALL Tickets");
+    System.out.println("8. Exit");
     System.out.println();
     System.out.println("=========================================");
     System.out.print("Enter your choice: ");
