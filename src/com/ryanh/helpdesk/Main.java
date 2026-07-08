@@ -39,7 +39,43 @@ void main() {
                 System.out.print("Enter requester name: ");
                 String requester = scanner.nextLine();
 
-                Ticket newTicket = ticketManager.createTicket(title, description, requester);
+                int priorityChoice;
+                do {
+
+                    System.out.println("Select Priority");
+                    System.out.println("1. LOW");
+                    System.out.println("2. MEDIUM");
+                    System.out.println("3. HIGH");
+                    System.out.print("Choice: ");
+
+                    priorityChoice = scanner.nextInt();
+
+                    if (priorityChoice < 1 || priorityChoice > 3) {
+                        System.out.println("Invalid priority. Please try again.");
+                    }
+
+                } while (priorityChoice < 1 || priorityChoice > 3);
+
+                int statusChoice;
+
+                do {
+
+                    System.out.println("Select Status");
+                    System.out.println("1. OPEN");
+                    System.out.println("2. IN_PROGRESS");
+                    System.out.println("3. RESOLVED");
+                    System.out.println("4. CLOSED");
+                    System.out.print("Choice: ");
+
+                    statusChoice = scanner.nextInt();
+
+                    if (statusChoice < 1 || statusChoice > 4) {
+                        System.out.println("Invalid status. Please try again.");
+                    }
+
+                } while (statusChoice < 1 || statusChoice > 4);
+
+                Ticket newTicket = ticketManager.createTicket(title, description, requester, priorityChoice, statusChoice);
 
                 System.out.println();
                 System.out.println("Ticket created successfully!");

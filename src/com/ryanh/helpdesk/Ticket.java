@@ -22,6 +22,18 @@ public class Ticket {
         this.dateCreated = LocalDateTime.now();
     }
 
+    //Overloaded constructor for main
+    public Ticket(int ticketId, String title, String description, String requester, Priority priority,
+                  Status status) {
+        this.ticketId = ticketId;
+        this.title = title;
+        this.description = description;
+        this.requester = requester;
+        this.priority = priority;
+        this.status = status;
+        this.dateCreated = LocalDateTime.now();
+    }
+
     //Overloaded constructor for reading in loaded data
     public Ticket(int ticketId,
                   String title,

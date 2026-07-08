@@ -15,13 +15,61 @@ public class TicketManager {
     //Creates a ticket
     public Ticket createTicket(String title,
                                String description,
-                               String requester) {
+                               String requester,
+                               int priorityChoice,
+                               int statusChoice) {
+
+        Priority priority;
+
+        switch (priorityChoice) {
+            case 1:
+                priority = Priority.LOW;
+                break;
+
+            case 2:
+                priority = Priority.MEDIUM;
+                break;
+
+            case 3:
+                priority = Priority.HIGH;
+                break;
+
+            default:
+                priority = Priority.MEDIUM;
+                break;
+        }
+
+        Status status;
+
+        switch (statusChoice) {
+            case 1:
+                status = Status.OPEN;
+                break;
+
+            case 2:
+                status = Status.IN_PROGRESS;
+                break;
+
+            case 3:
+                status = Status.RESOLVED;
+                break;
+
+            case 4:
+                status = Status.CLOSED;
+                break;
+
+            default:
+                status = Status.OPEN;
+                break;
+        }
 
         Ticket ticket = new Ticket(
                 nextTicketId,
                 title,
                 description,
-                requester
+                requester,
+                priority,
+                status
         );
 
         tickets.add(ticket);
