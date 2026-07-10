@@ -80,6 +80,12 @@ public class Ticket {
         return dateCreated;
     }
 
+    public void setTitle(String title) {this.title = title;}
+
+    public void setDescription(String description) {this.description = description;}
+
+    public void setRequester(String requester) {this.requester = requester;}
+
     public void setPriority(Priority priority) {
         this.priority = priority;
     }

@@ -1,4 +1,4 @@
-# IT Help Desk Ticket Simulator version 1.75
+# IT Help Desk Ticket Simulator version 1.85
 
 A Java command line application that simulates a basic IT help desk ticket management 
 system. This project is being developed as a portfolio piece to demonstrate 
@@ -21,10 +21,10 @@ Functional Prototype with External File Handling and Input Validation
 - Delete a specified ticket
 - Delete ALL tickets
 - Can now specify ticket status and priority when creating ticket
+- Can now update tickets
 
 ## Planned Features
 
-- Update tickets
 - Ticket sorting
 - Binary search for ticket lookup
 - Assign technicians to tickets
