@@ -79,6 +79,86 @@ public class TicketManager {
     public void deleteAllTickets(){
         tickets.clear();
     }
+
+    //View Ticket Statistics
+    public void displayStatistics(){
+        //Variables for the ticket stats
+        int totalTickets = tickets.size();
+
+        int open = 0;
+        int inProgress = 0;
+        int resolved = 0;
+        int closed = 0;
+
+        int low = 0;
+        int medium = 0;
+        int high = 0;
+
+        for (Ticket ticket : tickets) {
+
+            // Count status
+            switch (ticket.getStatus()) {
+
+                case OPEN:
+                    open++;
+                    break;
+
+                case IN_PROGRESS:
+                    inProgress++;
+                    break;
+
+                case RESOLVED:
+                    resolved++;
+                    break;
+
+                case CLOSED:
+                    closed++;
+                    break;
+            }
+
+            // Count priority
+            switch (ticket.getPriority()) {
+
+                case LOW:
+                    low++;
+                    break;
+
+                case MEDIUM:
+                    medium++;
+                    break;
+
+                case HIGH:
+                    high++;
+                    break;
+            }
+
+            //Display of the Statistics.
+            System.out.println();
+            System.out.println("=========================================");
+            System.out.println("         TICKET STATISTICS");
+            System.out.println("=========================================");
+            System.out.println();
+
+            System.out.println("Total Tickets : " + totalTickets);
+
+            System.out.println();
+            System.out.println("Status");
+            System.out.println("------");
+            System.out.println("Open        : " + open);
+            System.out.println("In Progress : " + inProgress);
+            System.out.println("Resolved    : " + resolved);
+            System.out.println("Closed      : " + closed);
+
+            System.out.println();
+            System.out.println("Priority");
+            System.out.println("--------");
+            System.out.println("High        : " + high);
+            System.out.println("Medium      : " + medium);
+            System.out.println("Low         : " + low);
+
+        }
+    }
+
 }
 
 

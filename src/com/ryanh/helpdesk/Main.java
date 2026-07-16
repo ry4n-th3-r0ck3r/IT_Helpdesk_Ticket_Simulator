@@ -224,6 +224,12 @@ void main() {
                 break;
 
             case 9:
+
+                ticketManager.displayStatistics();
+
+                break;
+
+            case 10:
                 running = false;
                 break;
 
@@ -247,7 +253,8 @@ public static void printMenu(){
     System.out.println("6. Delete Ticket");
     System.out.println("7. Delete ALL Tickets");
     System.out.println("8. Edit Ticket");
-    System.out.println("9. Exit");
+    System.out.println("9. Display Statistics");
+    System.out.println("10 Exit");
     System.out.println();
     System.out.println("=========================================");
     System.out.print("Enter your choice: ");
